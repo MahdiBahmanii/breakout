@@ -1,13 +1,17 @@
 package breakout.controller;
 import breakout.config.constants;
 import breakout.model.*;
+import breakout.storage.*;
 public class game_engine {
+    private HighScoreStorage highScoreStorage = new InMemoryScoreStorage();
+    private int highScore = 0;
     private int lives;
     int score;
     bricks bricks=new bricks();
     ball ball=new ball();        
     paddle paddle=new paddle();
     public game_engine() {
+        highScore = highScoreStorage.loadHighScore();
         score=0;
         lives=3;
     }
@@ -41,6 +45,10 @@ public class game_engine {
                         ball.sb_brick(bricks.getBricks()[i][j].getoverlapX(),bricks.getBricks()[i][j].getoverlapY());
                         bricks.getBricks()[i][j].destroy();
                         score=score+100;
+                        if(score > highScore){
+                            highScore = score;
+                            highScoreStorage.saveHighScore(highScore);
+                        }
                         hit=true;
                         break;
                     }
@@ -77,6 +85,17 @@ public class game_engine {
     }
     public void launch_ball(){
         ball.launch();
+    }
+    public int getScore(){
+    return score;
+    }
+
+    public int getHighScore(){
+        return highScore;
+    }
+
+    public int getLives(){
+        return lives;
     }
     
 }
