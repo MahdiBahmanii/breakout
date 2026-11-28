@@ -16,7 +16,7 @@ public class game_engine {
         lives=3;
     }
     public void update(){
-        if(game_over()){
+        if(state != RUNNING){
             return;
         }
         if (ball.getvx() == 0 && ball.getvy() == 0) {
@@ -32,10 +32,18 @@ public class game_engine {
             ball.place_above_paddle(paddle.getY());
         }
         if(ball_out(ball.getY())){
+            lives--;
+
+            if(lives <= 0){
+                state = GAME_OVER;
+                return;
+            }
+
             paddle.reset_paddle();
             ball.reset_ball();
-            lives=lives-1;
+            state = READY;
             return;
+    
         }
         boolean hit=false;
         for(int i=0;i<5&&!hit;i++){
@@ -48,6 +56,10 @@ public class game_engine {
                         if(score > highScore){
                             highScore = score;
                             highScoreStorage.saveHighScore(highScore);
+                        }
+                        if(bricks.nbrick() == 0){
+                            state = VICTORY;
+                            return;
                         }
                         hit=true;
                         break;
@@ -84,10 +96,22 @@ public class game_engine {
         return bricks;
     }
     public void launch_ball(){
+        if(state == READY){
         ball.launch();
+        state = RUNNING;
+        }
+
+    }
+    public void toggle_pause(){
+        if(state == RUNNING){
+            state = PAUSED;
+        }
+        else if(state == PAUSED){
+            state = RUNNING;
+        }
     }
     public int getScore(){
-    return score;
+        return score;
     }
 
     public int getHighScore(){
@@ -97,7 +121,23 @@ public class game_engine {
     public int getLives(){
         return lives;
     }
-    
+    public static final int READY = 0;
+    public static final int RUNNING = 1;
+    public static final int PAUSED = 2;
+    public static final int GAME_OVER = 3;
+    public static final int VICTORY = 4;
+    private int state = READY;
+
+
+
+    public void reset_game(){
+        score = 0;
+        lives = 3;
+        bricks = new bricks();
+        paddle.reset_paddle();
+        ball.reset_ball();
+        state = READY;
+    }
 }
 
 
