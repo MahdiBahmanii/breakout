@@ -16,6 +16,8 @@ public class view extends JPanel {
     Timer timer;
     game_engine g = new game_engine();
     JFrame frame = new JFrame("breakout");
+    boolean leftPressed = false;
+    boolean rightPressed = false;
     public void w(){
     setBackground(new Color(15,18,35)); 
     setPreferredSize(new Dimension(800, 600));
@@ -23,42 +25,64 @@ public class view extends JPanel {
     public void v(){
         this.w();
         frame.add(this);
+// LEFT pressed
+    getInputMap().put(KeyStroke.getKeyStroke("LEFT"), "left");
+    getActionMap().put("left", new AbstractAction() {
+        @Override
+        public void actionPerformed(java.awt.event.ActionEvent e) {
+            leftPressed = true;
+        }
+    });
 
-        getInputMap().put(KeyStroke.getKeyStroke("LEFT"), "left");
-        getInputMap().put(KeyStroke.getKeyStroke("RIGHT"), "right");
+// LEFT released
+    getInputMap().put(KeyStroke.getKeyStroke("released LEFT"), "leftReleased");
+    getActionMap().put("leftReleased", new AbstractAction() {
+        @Override
+        public void actionPerformed(java.awt.event.ActionEvent e) {
+            leftPressed = false;
+        }
+    });
 
-        getActionMap().put("left", new AbstractAction() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent e) {
-                g.getPaddle().move_left();
-                repaint();
-            }
-        });
+// RIGHT pressed
+    getInputMap().put(KeyStroke.getKeyStroke("RIGHT"), "right");
+    getActionMap().put("right", new AbstractAction() {
+        @Override
+        public void actionPerformed(java.awt.event.ActionEvent e) {
+            rightPressed = true;
+        }
+    });
 
-        getActionMap().put("right", new AbstractAction() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent e) {
-                g.getPaddle().move_right();
-                repaint();
-            }
-        });
-        getInputMap().put(KeyStroke.getKeyStroke("SPACE"), "launch");
-
-        getActionMap().put("launch", new AbstractAction() {
+// RIGHT released
+    getInputMap().put(KeyStroke.getKeyStroke("released RIGHT"), "rightReleased");
+    getActionMap().put("rightReleased", new AbstractAction() {
+        @Override
+        public void actionPerformed(java.awt.event.ActionEvent e) {
+            rightPressed = false;
+        }
+    });
+    getInputMap().put(KeyStroke.getKeyStroke("SPACE"), "launch");
+    getActionMap().put("launch", new AbstractAction() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 g.launch_ball();
             }
-        });
+    });
         
         frame.pack();
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
-        timer = new Timer(16, e -> {
-            g.update();
-            repaint();
-            });
-        timer.start();
+    timer = new Timer(16, e -> {
+        if (leftPressed) {
+            g.getPaddle().move_left();
+        }
+        if (rightPressed) {
+            g.getPaddle().move_right();
+        }
+
+        g.update();
+        repaint();
+    });
+    timer.start();
         frame.setVisible(true);
     }
 

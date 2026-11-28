@@ -15,6 +15,10 @@ public class game_engine {
         if(game_over()){
             return;
         }
+        if (ball.getvx() == 0 && ball.getvy() == 0) {
+            ball.place_on_paddle(paddle.getX(),paddle.getY(),paddle.getwidth());
+            return;
+        }
         ball.update_position();
         ball.hitx();
         ball.hity();
