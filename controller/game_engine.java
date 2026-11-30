@@ -16,6 +16,16 @@ public class game_engine {
         lives=3;
     }
     public void update(){
+
+        if(state == READY){
+            ball.place_on_paddle(
+                paddle.getX(),
+                paddle.getY(),
+                paddle.getwidth()
+            );
+            return;
+        }
+
         if(state != RUNNING){
             return;
         }
@@ -137,6 +147,9 @@ public class game_engine {
         paddle.reset_paddle();
         ball.reset_ball();
         state = READY;
+    }
+    public int getState(){
+        return state;
     }
 }
 
