@@ -3,7 +3,7 @@ import breakout.config.constants;
 import breakout.model.*;
 import breakout.storage.*;
 public class game_engine {
-    private HighScoreStorage highScoreStorage = new InMemoryScoreStorage();
+    private HighScoreStorage highScoreStorage = new FileScoreStorage();
     private int highScore = 0;
     private int lives;
     int score;
