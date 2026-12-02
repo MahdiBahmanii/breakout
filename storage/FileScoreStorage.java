@@ -6,7 +6,7 @@ import java.nio.file.*;
 
 public class FileScoreStorage implements HighScoreStorage {
 
-private final Path filePath = Path.of("C:\\Users\\mahba\\Desktop\\ma\\breakout\\highscore.txt");
+    private final Path filePath = Path.of("highscore.txt");
 
     @Override
     public int loadHighScore() {
